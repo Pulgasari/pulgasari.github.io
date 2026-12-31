@@ -98,3 +98,91 @@ Screen (variant: .workbench) {
   }
   .safeArea (.bottom)
 }
+
+
+
+// Pure typed object syntax — no XML, no separate template parser
+Screen {
+  variant: .workbench,
+  header: ViewHeader { back: .pop, title: tool.name },
+  body: Split {
+    role       : .panes,
+    collapseAt : .compact,
+    children: [
+      CodeInput {
+        value       : &input,
+        lang        : langOf(spec.ext),
+        filename    : "input.{spec.ext}",
+        placeholder : spec.placeholder,
+      },
+      CodeOutput {
+        value    : output,
+        lang     : langOf(ext),
+        filename : "output.{ext}",
+        error, // JS/Rust-style field shorthand
+        stats,
+      },
+    ],
+  },
+  footer: ActionBar {
+    safeArea: .bottom,
+    children: [
+      // Optional objects evaluate to null/none and are dropped from lists
+      if let formats = spec.formats : Segments {
+        options : formats >> { label: _.label, value: _.id },
+        value   : &format,
+      },
+      if !live: Button {
+        icon     : running ? .loading    : .run,
+        label    : running ? "Running …" : spec.action,
+        disabled : running || input.isEmpty,
+        onClick  : run,
+      },
+      Toggle { label: "Live", checked: &live },
+    ],
+  },
+}
+
+
+
+
+Screen {
+  variant: .workbench,
+  header: ViewHeader { back: .pop, title: tool.name },
+  body: Split {
+    role       : .panes,
+    collapseAt : .compact,
+    children: [
+      CodeInput {
+        value       : &input,
+        lang        : langOf(spec.ext),
+        filename    : "input.{spec.ext}",
+        placeholder : spec.placeholder,
+      },
+      CodeOutput {
+        value    : output,
+        lang     : langOf(ext),
+        filename : "output.{ext}",
+        error, // JS/Rust-style field shorthand
+        stats,
+      },
+    ],
+  },
+  footer: ActionBar {
+    safeArea: .bottom,
+    children: [
+      // Optional objects evaluate to null/none and are dropped from lists
+      if spec.formats as formats : Segments {
+        options : formats >> { label: _.label, value: _.id },
+        value   : &format,
+      },
+      if !live : Button {
+        icon     : running ? .loading    : .run,
+        label    : running ? "Running …" : spec.action,
+        disabled : running || input.isEmpty,
+        onClick  : run,
+      },
+      Toggle { label: "Live", checked: &live },
+    ],
+  },
+}
