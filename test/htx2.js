@@ -30,3 +30,71 @@
     </label:toggle>
   </div:actions>
 </main>
+
+
+
+Screen(variant: .workbench) {
+  Header(title: tool.name, back: .pop)
+
+  Split(axis: .adaptive) {
+    CodeInput(&input)
+      .lang(langOf(spec.ext))
+      .filename("input.{spec.ext}")
+      .placeholder(spec.placeholder)
+
+    CodeOutput(output, error, stats)
+      .lang(langOf(ext))
+      .filename("output.{ext}")
+  }
+  .role(.panes)
+
+  ActionBar {
+    if let formats = spec.formats {
+      Segments(formats, selected: &format) { f => (f.label, f.id) }
+    }
+
+    if !live {
+      Button(run)
+        .icon(running ? .loading : .run)
+        .label(running ? t"Running …" : spec.action)
+        .disabled(running || input.isEmpty)
+    }
+
+    Toggle(t"Live", &live)
+  }
+  .safeArea(.bottom)
+}
+
+
+
+Screen (variant: .workbench) {
+  Header (title: tool.name, back: .pop)
+
+  Split (axis: .adaptive) {
+    CodeInput (&input)
+      .lang        (langOf(spec.ext))
+      .filename    ("input.{spec.ext}")
+      .placeholder (spec.placeholder)
+
+    CodeOutput (output, error, stats)
+      .lang     (langOf(ext))
+      .filename ("output.{ext}")
+  }
+  .role(.panes)
+
+  ActionBar {
+    if let formats = spec.formats {
+      Segments (formats, selected: &format) { f => (f.label, f.id) }
+    }
+
+    if !live {
+      Button(run)
+        .icon     (running ? .loading     : .run)
+        .label    (running ? t"Running …" : spec.action)
+        .disabled (running || input.isEmpty)
+    }
+
+    Toggle (t"Live", &live)
+  }
+  .safeArea (.bottom)
+}
