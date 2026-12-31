@@ -186,3 +186,25 @@ Screen {
     ],
   },
 }
+
+
+
+// Find first matching item with fallback
+let selected = tools ?> _.id == activeId ?? defaultTool
+
+List {
+  header : SearchField { value: &query, placeholder: "Filter tools …" },
+  empty  : Text        { value: "No matching tools", muted: true },
+  items  : tools
+    !> _.enabled && _.name.contains(query)
+    >> ToolCard {
+      key      : _.id,
+      title    : _.name,
+      subtitle : _.ext.upper,
+      active   : _.id == selected.id,
+      onTap    : () => select(_.id),
+    },
+}
+
+
+    
